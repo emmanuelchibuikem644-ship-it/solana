@@ -213,8 +213,8 @@ export default function LandingPage() {
         onSwitch={() => { setLoginOpen(false); setRegOpen(true) }}
         onSuccess={() => { setLoginOpen(false); goDash() }} />
       <RegisterModal open={regOpen} onClose={() => setRegOpen(false)}
-      onSwitch={() => { setRegOpen(false); setLoginOpen(true) }}
-      onSuccess={() => { setRegOpen(false); goDash() }} />
+        onSwitch={() => { setRegOpen(false); setLoginOpen(true) }}
+        onSuccess={() => { setRegOpen(false); goDash() }} />
     </div>
   )
 }

@@ -35,6 +35,11 @@ export default function Deposit() {
           const ref = response.flw_ref || txRef
           updateUser({
             vipLevel: selected,
+            // Display-only running total of what they've paid for VIP
+            // upgrades. Deliberately NOT added to `balance` -- withdrawals
+            // only ever check `balance`, so this amount can never be
+            // cashed out. It just confirms the payment registered.
+            vipInvestedAmount: (user.vipInvestedAmount || 0) + plan.price,
             txHistory: [{ date: new Date().toLocaleDateString(), type: `Deposit — ${plan.name}`, amount: plan.price, note: `FLW Ref: ${ref}` }, ...(user.txHistory || [])],
             depositHistory: [{ date: new Date().toLocaleDateString(), plan: plan.name, amount: plan.price, status: 'Confirmed', ref }, ...(user.depositHistory || [])],
           })

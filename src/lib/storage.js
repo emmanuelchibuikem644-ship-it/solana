@@ -43,7 +43,7 @@ export function createUser({ name, email, phone, pass, referralCode }) {
   if (users[email]) return { error: 'Email already registered' }
   const newUser = {
     name, email, phone, pass,
-    vipLevel: 0, balance: 0, tasksDoneToday: 0,
+    vipLevel: 0, balance: 0, vipInvestedAmount: 0, tasksDoneToday: 0,
     todayDate: new Date().toDateString(),
     totalWithdrawn: 0, todayEarnings: 0, weekEarnings: 0,
     referrals: [], refEarnings: 0,

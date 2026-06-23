@@ -1,13 +1,28 @@
 // All secret/configurable values come from .env.local
 // See .env.local.example for how to set them up
 
+// VIP_PLANS must always match backend/wallet/constants.py exactly --
+// the backend is the source of truth that actually pays out rewards;
+// these frontend values are only for display until the API is wired up.
+//
+// IMPORTANT FINANCIAL SAFEGUARD: a user's VIP deposit is NEVER withdrawable.
+// Paying for a VIP plan only unlocks a higher task_reward rate -- it does
+// NOT add to their withdrawable balance. Only money earned from completing
+// tasks (and referral bonuses) can ever be withdrawn. See Deposit.jsx /
+// Withdraw.jsx -- balance is only ever incremented by task/referral
+// earnings, never by a deposit confirmation.
 export const VIP_PLANS = [
-  { name: 'Free User',   price: 0,        taskReward: 150,  minWithdraw: 1000,   label: 'Free',  tasksPerDay: 4 },
-  { name: 'VIP 1',       price: 25000,    taskReward: 250,  minWithdraw: 20000,  label: 'VIP 1', tasksPerDay: 4 },
-  { name: 'VIP 2',       price: 100000,   taskReward: 500,  minWithdraw: 40000,  label: 'VIP 2', tasksPerDay: 4 },
-  { name: 'VIP 3',       price: 300000,   taskReward: 800,  minWithdraw: 60000,  label: 'VIP 3', tasksPerDay: 4 },
-  { name: 'VIP 4',       price: 700000,   taskReward: 1500, minWithdraw: 100000, label: 'VIP 4', tasksPerDay: 4 },
-  { name: 'VIP 5 Elite', price: 3000000,  taskReward: 5000, minWithdraw: 200000, label: 'VIP 5', tasksPerDay: 4 },
+  { name: 'Free User',    price: 0,       taskReward: 100,   minWithdraw: 1000,    label: 'Free',  tasksPerDay: 4 },
+  { name: 'VIP 1',        price: 10000,   taskReward: 150,   minWithdraw: 10000,   label: 'VIP 1', tasksPerDay: 4 },
+  { name: 'VIP 2',        price: 25000,   taskReward: 250,   minWithdraw: 20000,   label: 'VIP 2', tasksPerDay: 4 },
+  { name: 'VIP 3',        price: 50000,   taskReward: 300,   minWithdraw: 30000,   label: 'VIP 3', tasksPerDay: 4 },
+  { name: 'VIP 4',        price: 100000,  taskReward: 850,   minWithdraw: 50000,   label: 'VIP 4', tasksPerDay: 4 },
+  { name: 'VIP 5',        price: 200000,  taskReward: 1650,  minWithdraw: 100000,  label: 'VIP 5', tasksPerDay: 4 },
+  { name: 'VIP 6',        price: 400000,  taskReward: 3350,  minWithdraw: 200000,  label: 'VIP 6', tasksPerDay: 4 },
+  { name: 'VIP 7',        price: 700000,  taskReward: 5300,  minWithdraw: 350000,  label: 'VIP 7', tasksPerDay: 4 },
+  { name: 'VIP 8',        price: 1200000, taskReward: 8350,  minWithdraw: 600000,  label: 'VIP 8', tasksPerDay: 4 },
+  { name: 'VIP 9',        price: 2000000, taskReward: 12500, minWithdraw: 1000000, label: 'VIP 9', tasksPerDay: 4 },
+  { name: 'VIP 10 Elite', price: 3500000, taskReward: 19450, minWithdraw: 1750000, label: 'VIP 10', tasksPerDay: 4 },
 ]
 
 export const DAILY_TASKS = [

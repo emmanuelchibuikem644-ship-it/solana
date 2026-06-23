@@ -23,7 +23,20 @@ export default function Withdraw() {
     if (user.vipLevel === 0 && (user.totalWithdrawn || 0) >= FREE_USER_MAX_WITHDRAW) {
       showToast('Free users can only withdraw up to ₦1,000. Please upgrade.', 'error'); return
     }
-    if (amt > user.balance) { showToast('Insufficient balance', 'error'); return }
+    if (amt > user.balance) {
+      if ((user.vipInvestedAmount || 0) > 0 && amt <= (user.vipInvestedAmount || 0)) {
+        // They're trying to withdraw an amount that matches/fits within
+        // their VIP investment display figure -- give a clear explanation
+        // instead of a generic error, since this is the #1 support question.
+        showToast(
+          `Insufficient balance. Your ${fmt(user.vipInvestedAmount)} VIP investment unlocks task rewards but isn't itself withdrawable — only earnings from tasks and referrals can be withdrawn.`,
+          'error'
+        )
+      } else {
+        showToast('Insufficient balance', 'error')
+      }
+      return
+    }
 
     const entry = {
       date: new Date().toLocaleDateString(), amount: amt,
@@ -69,7 +82,16 @@ export default function Withdraw() {
           <AlertCircle size={15} className="mt-1 flex-shrink-0" />
           <span>
             Your minimum withdrawal: <strong>{fmt(vip.minWithdraw)}</strong> ({vip.label})<br/>
-            Current balance: <strong>{fmt(user.balance)}</strong>
+            Withdrawable balance: <strong>{fmt(user.balance)}</strong>
+            {(user.vipInvestedAmount || 0) > 0 && (
+              <>
+                <br/>
+                <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>
+                  Your {fmt(user.vipInvestedAmount)} VIP investment unlocked this plan's task rewards but
+                  is not itself withdrawable — only task and referral earnings count toward your balance.
+                </span>
+              </>
+            )}
           </span>
         </div>
 
