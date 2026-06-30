@@ -81,7 +81,7 @@ export default function Withdraw() {
           style={{ background: 'rgba(212,160,23,0.08)', border: '1px solid rgba(212,160,23,0.2)', color: '#F5C842' }}>
           <AlertCircle size={15} className="mt-1 flex-shrink-0" />
           <span>
-            Your minimum withdrawal: <strong>{fmt(vip.minWithdraw)}</strong> ({vip.label})<br/>
+            Your minimum withdrawal: <strong>{vip.minWithdraw > 0 ? fmt(vip.minWithdraw) : 'No minimum'}</strong> ({vip.label})<br/>
             Withdrawable balance: <strong>{fmt(user.balance)}</strong>
             {(user.vipInvestedAmount || 0) > 0 && (
               <>
@@ -99,7 +99,7 @@ export default function Withdraw() {
           { label: 'Account Name',   key: 'accName',   placeholder: 'Full name on account' },
           { label: 'Bank Name',      key: 'bankName',  placeholder: 'e.g. GTBank, Opay, Access' },
           { label: 'Account Number', key: 'accNumber', placeholder: '10-digit account number' },
-          { label: 'Amount (₦)',     key: 'amount',    placeholder: `Min: ${fmt(vip.minWithdraw)}`, type: 'number' },
+          { label: 'Amount (₦)',     key: 'amount',    placeholder: vip.minWithdraw > 0 ? `Min: ${fmt(vip.minWithdraw)}` : 'Any amount', type: 'number' },
         ].map(f => (
           <div key={f.key} className="mb-4">
             <label className="block text-xs font-semibold mb-1" style={{ color: '#9090A8' }}>{f.label}</label>

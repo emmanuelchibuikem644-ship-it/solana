@@ -20,7 +20,7 @@ export default function Upgrade({ onNavigate }) {
           <p className="font-bold">Upgrade Your VIP Level</p>
         </div>
         <p className="text-sm mb-5" style={{ color: '#9090A8' }}>
-          Upgrading increases your daily task reward and minimum withdrawal limit. Pay via Flutterwave on the Deposit page.
+          Upgrading increases your daily task reward and minimum withdrawal limit. Pay via Paystack on the Deposit page.
         </p>
         <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))' }}>
           {VIP_PLANS.map((p, i) => {
@@ -39,7 +39,7 @@ export default function Upgrade({ onNavigate }) {
                 </p>
                 <div className="text-xs mb-4 leading-7" style={{ color: '#9090A8' }}>
                   Task Reward: <strong style={{ color: '#D4A017' }}>{fmt(p.taskReward)}</strong><br/>
-                  Min Withdraw: <strong>{fmt(p.minWithdraw)}</strong><br/>
+                  Min Withdraw: <strong>{p.minWithdraw > 0 ? fmt(p.minWithdraw) : 'No minimum'}</strong><br/>
                   Tasks/day: <strong>4</strong>
                 </div>
                 {isCurrent ? (

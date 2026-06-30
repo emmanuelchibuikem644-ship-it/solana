@@ -283,7 +283,7 @@ export default function AdminPage() {
                     </div>
                   </div>
                   <p className="text-xs mt-3" style={{ color: '#9090A8' }}>
-                    This is real Flutterwave-confirmed money, separate from the ad-revenue estimate below.
+                    This is real Paystack-confirmed money, separate from the ad-revenue estimate below.
                     (Connects to <code>/api/wallet/admin/revenue/</code> once the backend is wired up — you'll
                     be able to withdraw this any day, no Friday restriction.)
                   </p>

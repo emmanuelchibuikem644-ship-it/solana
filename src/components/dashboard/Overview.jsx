@@ -17,7 +17,7 @@ export default function Overview() {
 
   const NOTICES = [
     { icon: Clock,  text: <><strong>Withdrawal Window:</strong> Every Friday 2:00 AM – 10:00 AM</> },
-    { icon: Wallet, text: <><strong>Your Min Withdrawal:</strong> {fmt(vip.minWithdraw)} ({vip.label})</> },
+    { icon: Wallet, text: <><strong>Your Min Withdrawal:</strong> {vip.minWithdraw > 0 ? `${fmt(vip.minWithdraw)} (${vip.label})` : `No minimum (${vip.label})`}</> },
     { icon: Tv,     text: <><strong>Daily Tasks:</strong> Complete 4 tasks per day to maximise earnings</> },
     { icon: Users,  text: <><strong>Referral Bonus:</strong> ₦859 for every friend you invite</> },
   ]

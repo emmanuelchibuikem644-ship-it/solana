@@ -184,7 +184,7 @@ export default function LandingPage() {
                 {[
                   '4 tasks per day',
                   `${fmt(p.taskReward)} per task`,
-                  `Min withdraw: ${p.price === 0 ? '₦1,000 (cap)' : fmt(p.minWithdraw)}`,
+                  p.price === 0 ? 'Min withdraw: ₦1,000 (cap)' : 'No minimum withdrawal',
                   '₦859 per referral',
                 ].map(item => (
                   <li key={item} className="flex items-center gap-2">

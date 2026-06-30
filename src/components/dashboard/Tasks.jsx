@@ -13,9 +13,9 @@ export default function Tasks() {
   const vip = VIP_PLANS[user.vipLevel]
   const done = user.tasksDoneToday
 
-  const handleComplete = () => {
+  const handleComplete = (task) => {
     const reward = vip.taskReward
-    const taskTitle = activeTask.title
+    const taskTitle = task?.title || 'Task'
     updateUser({
       balance: user.balance + reward,
       tasksDoneToday: done + 1,
